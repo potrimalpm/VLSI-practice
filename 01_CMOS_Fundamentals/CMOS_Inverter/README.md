@@ -1,7 +1,8 @@
-﻿# CMOS Inverter Design and Simulation
+﻿# CMOS Inverter Design, Simulation and Physical Verification
 
 ## Overview
-A transistor-level CMOS inverter designed using Xschem and simulated using ngspice with the IHP SG13G2 PDK.
+
+A transistor-level CMOS inverter designed using Xschem, simulated using ngspice, and physically implemented and verified using KLayout with the IHP SG13G2 130 nm PDK.
 
 ## 1. Circuit Schematic
 
@@ -22,6 +23,14 @@ The testbench applies a 0–1.2 V pulse input and a 1.2 V supply.
 ## 4. Transient Simulation Waveforms
 
 ![CMOS Inverter Waveforms](images/cmos_inverter_waveforms.png)
+
+## 5. Physical Layout
+
+The CMOS inverter physical layout was implemented in KLayout using the IHP SG13G2 130 nm PDK.
+
+The layout passed Design Rule Checking (DRC), and Layout Versus Schematic (LVS) verification confirmed that the extracted layout netlist matches the reference schematic netlist.
+
+![CMOS Inverter Physical Layout](images/cmos_inverter_layout.png)
 
 ## Design Parameters
 
@@ -46,20 +55,35 @@ The testbench applies a 0–1.2 V pulse input and a 1.2 V supply.
 | Maximum VOUT | 1.20532 V |
 | Data points | 4053 |
 
+## Physical Verification Results
+
+| Verification | Result |
+|---|---|
+| Design Rule Checking (DRC) | Passed |
+| Layout Versus Schematic (LVS) | Matched |
+| LVS netlist comparison | Successful |
+
 ## Tools Used
-- Xschem
-- ngspice
-- IHP SG13G2 PDK
-- Python and Matplotlib
+
+- Xschem — schematic capture and symbol design
+- ngspice — transistor-level circuit simulation
+- KLayout — physical layout editing and visualization
+- IHP SG13G2 PDK — process design kit, device models and verification rules
+- KLayout DRC and LVS — physical design verification
+- Python and Matplotlib — simulation data processing and waveform plotting
+- Docker Desktop and Linux — EDA environment
+- Git and GitHub — version control and project hosting
 
 ## Project Structure
 
 - `schematic/` — inverter schematic and symbol
 - `simulation/` — testbench, generated SPICE netlist and waveform CSV
-- `images/` — schematic, symbol, testbench and waveform screenshots
-- `reports/` — simulation report
-- `layout/` — reserved for physical layout work
+- `images/` — schematic, symbol, testbench, waveform and layout screenshots
+- `reports/` — simulation report and physical verification reports
+- `layout/` — physical layout GDS and reference SPICE netlist
 
 ## Key Observation
 
 The CMOS inverter produces an output logically inverted relative to its input. Small transient excursions beyond the supply rails are observed during switching.
+
+The physical layout successfully passed DRC, and LVS confirmed that the extracted layout netlist matches the reference schematic netlist.
